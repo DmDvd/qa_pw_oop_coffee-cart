@@ -1,10 +1,14 @@
-import { step } from '@playwright/test';
+import { test } from '@playwright/test';
 
 export class BasePage {
   _url;
 
   constructor(page) {
     this.page = page;
+  }
+
+  async step(title, body) {
+    return await test.step(title, body);
   }
 
   url() {
@@ -16,7 +20,7 @@ export class BasePage {
   }
 
    async open() {
-    await step(`Open ${this._pageName()} page`, async () => {
+    await this.step(`Open ${this._pageName()} page`, async () => {
       await this.page.goto(this.url());
     });
   }
@@ -26,13 +30,13 @@ export class BasePage {
   }
 
    async waitForLoading() {
-    await step(`Wait for ${this._pageName()} to open`, async () => {
+    await this.step(`Wait for ${this._pageName()} to open`, async () => {
       await this.page.waitForURL(this.url());
     });
   }
 
   async reload() {
-    await step(`Reload the ${this._pageName()}`, async () => {
+    await this.step(`Reload the ${this._pageName()}`, async () => {
       await this.page.reload();
     });
   }
