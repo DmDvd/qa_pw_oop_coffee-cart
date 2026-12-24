@@ -1,5 +1,5 @@
 import { BasePage } from './BasePage';
-const { expect, step } = require('@playwright/test');
+const { expect } = require('@playwright/test');
 
 export class MenuPage extends BasePage {
   constructor(page) {
@@ -26,43 +26,44 @@ export class MenuPage extends BasePage {
   }
 
   async clickCoffeeCup(coffeeName) {
-    await step(`Click ${coffeeName} cup`, async () => {
+    await this.step(`Click ${coffeeName} cup`, async () => {
       await this.coffeeCupLocator(coffeeName).click();
     });
   }
 
   async clickCartLink() {
-    await step(`Click 'Cart' link`, async () => {
+    await this.step(`Click 'Cart' link`, async () => {
       await this.cartLink.click();
     });
   }
 
   async clickYesPromoButton() {
-    await step(`Click 'Yes' promo button`, async () => {
+    await this.step(`Click 'Yes' promo button`, async () => {
       await this.yesPromoButton.click();
     });
   }
 
   async clickNoPromoButton() {
-    await step(`Click 'No' promo button`, async () => {
+    await this.step(`Click 'No' promo button`, async () => {
       await this.noPromoButton.click();
     });
   }
 
   async assertTotalCheckoutContainsValue(value) {
-    await step(`Assert Total checkout has value: ${value}`, async () => {
+    await this.step(`Assert Total checkout has value: ${value}`, async () => {
       await expect(this.totalCheckout).toContainText(value);
     });
   }
 
   async assertCoffeeCupCostHasValue(coffee, value) {
-    await step(`Assert ${coffee} cup cost has value: ${value}`, async () => {
+    await this.step(`Assert ${coffee} cup cost has value: ${value}`, 
+      async () => {
       await expect(this.coffeeCupCostLocator(coffee)).toContainText(value);
     });
   }
 
   async assertPromoMessageIsVisible() {
-    await step(`Click 'No' promo button`, async () => {
+    await this.step(`Click 'No' promo button`, async () => {
       await expect(this.promoMessage).toBeVisible();
     });
   }
